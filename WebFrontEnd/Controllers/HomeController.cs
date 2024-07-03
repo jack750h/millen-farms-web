@@ -100,7 +100,7 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("Index", "Login");
 
             ViewBag.Suppliers = service.GetAllSuppliers();
-
+            ViewBag.Date = DateTime.Now;
             return View();
         }
 
@@ -113,7 +113,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.Suppliers = service.GetAllSuppliers();
             ViewBag.Dates = dates;
 
-            return RedirectToAction("ReceivingReport", new { supplierID, dates });
+            return RedirectToAction("ReceivingReport2", new { supplierID, dates });
         }
 
         public ActionResult ReceivingReport(int supplierID, string selectedYear, string lotNo)
@@ -127,6 +127,21 @@ namespace WebFrontEnd.Controllers
                 info = service.GetReceivingBySupplierAndLot(supplierID, lotNo);
             else if (string.IsNullOrEmpty(lotNo))
                 info = service.GetReceivingBySupplierAndYear(supplierID, selectedYear);
+
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateReceivingScaleReport(info);
+
+            return View();
+        }
+
+        public ActionResult ReceivingReport2(int supplierID, DateTime? dates)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            List<ReceivingScale> info = new List<ReceivingScale>();
+
+               info = service.GetReceivingBySupplierAndDate(supplierID, dates);
 
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateReceivingScaleReport(info);
@@ -320,6 +335,8 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult SearchFreshProductionByDates(DateTime? start, DateTime? end)
         {
+            ViewBag.StartDate = start;
+            ViewBag.EndDate = end;
             if (Session["Username"] == null)
                 return RedirectToAction("Index", "Login");
 
@@ -340,6 +357,30 @@ namespace WebFrontEnd.Controllers
             }
 
             return RedirectToAction("ProductionByDate", new { start = start.Value, end = end.Value, freshOrFrozen = "Fresh" });
+        }
+
+        public ActionResult SearchFreshProductionByDatesReport()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult SearchFreshProductionByDatesReport(DateTime start, DateTime end)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+
+            List<Production> info = service.GetProductionByDates(start, end, "Fresh");
+
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateProductionReport(info);
+
+            return View("ProductionReport");
+
         }
 
         public ActionResult FrozenProduction()
@@ -390,6 +431,29 @@ namespace WebFrontEnd.Controllers
             }
 
             return RedirectToAction("ProductionByDate", new { start = start.Value, end = end.Value, freshOrFrozen = "Frozen" });
+        }
+
+        public ActionResult SearchFrozenProductionByDatesReport()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult SearchFrozenProductionByDatesReport(DateTime start, DateTime end)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+
+            List<Production> info = service.GetProductionByDates(start, end, "Frozen");
+
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateProductionReport(info);
+
+            return View("ProductionReport");
         }
 
         public ActionResult ProductionByDate(DateTime start, DateTime end, string freshOrFrozen)
@@ -1016,5 +1080,22 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
+
+        private ReportViewer GenerateProductionReport(List<Production> Info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionInfo", Info));
+
+            return reportViewer;
+        }
+        
+
     }
 }

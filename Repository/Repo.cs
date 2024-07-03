@@ -61,6 +61,26 @@ namespace Repository
             return info;
         }
 
+        public List<ReceivingScale> GetReceivingBySupplierAndDate(int supplierID, DateTime? dates)
+        {
+            List<ReceivingScale> info = new List<ReceivingScale>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input),
+                new ParmStruct("@Date", SqlDbType.DateTime, 0, dates, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingScaleInfoBySupplierAndDate", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateReceivingScaleObj(row));
+            }
+
+            return info;
+        }
+
         public List<ReceivingScale> GetTodaysReceivingScaleInfo()
         {
             List<ReceivingScale> info = new List<ReceivingScale>();
@@ -547,7 +567,7 @@ namespace Repository
                         new Supplier
                         {
                             SupplierID = Convert.ToInt32(row["SupplierID"]),
-                            Name = row["Name"].ToString(),
+                            Name = row["SupplierID"].ToString() + " - " + row["Name"].ToString(),
                             Address = row["Address"].ToString(),
                             EstNo = row["EstNo"].ToString(),
                             Enabled = Convert.ToBoolean(row["Enabled"])

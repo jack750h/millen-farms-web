@@ -30,6 +30,11 @@ namespace Service
             return repo.GetReceivingBySupplierAndYear(supplierID, year);
         }
 
+        public List<ReceivingScale> GetReceivingBySupplierAndDate(int supplierID, DateTime? dates)
+        {
+            return repo.GetReceivingBySupplierAndDate(supplierID, dates);
+        }
+
         public List<ReceivingScale> GetTodaysReceivingScaleInfo()
         {
             return repo.GetTodaysReceivingScaleInfo();

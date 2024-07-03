@@ -13,6 +13,14 @@
         {
             @Html.ActionLink("Back", "SearchFrozenProductionByDates", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
         }
+        @if ((string)ViewBag.FreshOrFrozen == "Fresh")
+        {
+            @Html.ActionLink("Generate Report", "SearchFreshProductionByDatesReport", new { start = (DateTime)ViewBag.StartDate, end = (DateTime)ViewBag.EndDate }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+        }
+        else if ((string)ViewBag.FreshOrFrozen == "Frozen")
+        {
+            @Html.ActionLink("Generate Report", "SearchFrozenProductionByDatesReport", new { start = (DateTime)ViewBag.StartDate, end = (DateTime)ViewBag.EndDate }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+        }
         <h2>Production by Dates</h2>
         <br />
         @if (Model.Count() > 0)
