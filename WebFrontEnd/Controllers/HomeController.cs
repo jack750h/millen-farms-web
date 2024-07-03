@@ -94,6 +94,28 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ReceivingReport", new { supplierID, selectedYear, lotNo = "" });
         }
 
+        public ActionResult ReceivingBySupplierAndDate()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            ViewBag.Suppliers = service.GetAllSuppliers();
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult ReceivingBySupplierAndDate(int supplierID, DateTime? dates)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
+
+            ViewBag.Suppliers = service.GetAllSuppliers();
+            ViewBag.Dates = dates;
+
+            return RedirectToAction("ReceivingReport", new { supplierID, dates });
+        }
+
         public ActionResult ReceivingReport(int supplierID, string selectedYear, string lotNo)
         {
             if (Session["Username"] == null)

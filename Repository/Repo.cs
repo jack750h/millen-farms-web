@@ -436,21 +436,35 @@ namespace Repository
             foreach(DataRow row in dt.Rows)
             {
                 info.Add(
-                    new ReceivingScale
-                    {
-                        LotNo = row["LotNo"].ToString(),
-                        PalletNo = row["PalletNo"].ToString(),
-                        TrailerNo = row["TrailerNo"].ToString(),
-                        ProductName = row["EnglishTitle"].ToString(),
-                        BlueTotesOrSmallBins = row["BlueTotesOrSmallBin"].ToString(),
-                        QuantityTotesBins = Convert.ToInt32(row["QuantityTotesBins"]),
-                        StateCodeName = row["StateCode_Info"].ToString(),
-                        DisplayDate = Convert.ToDateTime(row["date"]).ToString("yyyy-MM-dd")
-                    }
+                    PopulateRecv(row)
                     );
+
+
+
             }
 
             return info;
+        }
+
+        private static ReceivingScale PopulateRecv(DataRow row)
+        {
+             ReceivingScale RecvScale = new ReceivingScale()
+            {
+                LotNo = row["LotNo"].ToString(),
+                PalletNo = row["PalletNo"].ToString(),
+                TrailerNo = row["TrailerNo"].ToString(),
+                ProductName = row["EnglishTitle"].ToString(),
+                BlueTotesOrSmallBins = row["BlueTotesOrSmallBin"].ToString(),
+                QuantityTotesBins = Convert.ToInt32(row["QuantityTotesBins"]),
+                StateCodeName = row["StateCode_Info"].ToString(),
+                //DisplayDate = Convert.ToDateTime(row["date"]).ToString("yyyy-MM-dd")
+            };
+            if (row.IsNull("date"))
+                RecvScale.DisplayDate = null;
+            else
+                RecvScale.DisplayDate = Convert.ToDateTime(row["date"]).ToString("yyyy-MM-dd");
+
+            return RecvScale;
         }
 
         public List<Production> GetOutgoingProduction()
