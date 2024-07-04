@@ -335,8 +335,8 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult SearchFreshProductionByDates(DateTime? start, DateTime? end)
         {
-            ViewBag.StartDate = start;
-            ViewBag.EndDate = end;
+            //ViewBag.StartDate = start;
+            //ViewBag.EndDate = end;
             if (Session["Username"] == null)
                 return RedirectToAction("Index", "Login");
 
@@ -359,15 +359,15 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ProductionByDate", new { start = start.Value, end = end.Value, freshOrFrozen = "Fresh" });
         }
 
-        public ActionResult SearchFreshProductionByDatesReport()
-        {
-            if (Session["Username"] == null)
-                return RedirectToAction("Index", "Login");
+        //public ActionResult SearchFreshProductionByDatesReport()
+        //{
+        //    if (Session["Username"] == null)
+        //        return RedirectToAction("Index", "Login");
 
-            return View();
-        }
+        //    return View();
+        //}
 
-        [HttpPost]
+        //[HttpPost]
         public ActionResult SearchFreshProductionByDatesReport(DateTime start, DateTime end)
         {
             if (Session["Username"] == null)
@@ -379,7 +379,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateProductionReport(info);
 
-            return View("ProductionReport");
+            return View();
 
         }
 
@@ -433,15 +433,6 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ProductionByDate", new { start = start.Value, end = end.Value, freshOrFrozen = "Frozen" });
         }
 
-        public ActionResult SearchFrozenProductionByDatesReport()
-        {
-            if (Session["Username"] == null)
-                return RedirectToAction("Index", "Login");
-
-            return View();
-        }
-
-        [HttpPost]
         public ActionResult SearchFrozenProductionByDatesReport(DateTime start, DateTime end)
         {
             if (Session["Username"] == null)
@@ -453,7 +444,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateProductionReport(info);
 
-            return View("ProductionReport");
+            return View();
         }
 
         public ActionResult ProductionByDate(DateTime start, DateTime end, string freshOrFrozen)
@@ -462,6 +453,8 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("Index", "Login");
 
             ViewBag.FreshOrFrozen = freshOrFrozen;
+            ViewBag.StartDate = start;
+            ViewBag.EndDate = end;
 
             return View(service.GetProductionByDates(start, end, freshOrFrozen));
         }

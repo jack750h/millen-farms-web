@@ -275,6 +275,8 @@
     <Content Include="Scripts\jquery-3.7.1.min.map" />
     <Content Include="Views\Home\ReceivingBySupplierAndDate.cshtml" />
     <Content Include="Views\Home\ReceivingReport2.cshtml" />
+    <Content Include="Views\Home\SearchFreshProductionByDatesReport.cshtml" />
+    <Content Include="Views\Home\SearchFrozenProductionByDatesReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -301,6 +303,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\ProductionReport.rdlc" />
     <EmbeddedResource Include="Reports\ReceivingScaleReport.rdlc" />
     <EmbeddedResource Include="Reports\OutgoingReport.rdlc" />
     <EmbeddedResource Include="Reports\FivePoundReport.rdlc" />
