@@ -277,6 +277,8 @@
     <Content Include="Views\Home\ReceivingReport2.cshtml" />
     <Content Include="Views\Home\SearchFreshProductionByDatesReport.cshtml" />
     <Content Include="Views\Home\SearchFrozenProductionByDatesReport.cshtml" />
+    <Content Include="Views\Home\ReceivingScaleEditLot.cshtml" />
+    <Content Include="Views\Home\ReceivingScaleEditLotPage.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -13,6 +13,7 @@
         <p>@Html.ActionLink("Search by Supplier and Lot", "ReceivingBySupplierAndLot", null, new { @class = "btn btn-primary border-dark" })</p>
         <p>@Html.ActionLink("Search by Supplier and Date", "ReceivingBySupplierAndDate", null, new { @class = "btn btn-primary border-dark" })</p>
         <p>@Html.ActionLink("Search by Supplier and Year", "ReceivingBySupplierAndYear", null, new { @class = "btn btn-primary border-dark" })</p>
+        <p>@Html.ActionLink("Edit Lot", "ReceivingScaleEditLot", null, new { @class = "btn btn-primary border-dark" })</p>
         @using (Html.BeginForm())
         {
             @Html.AntiForgeryToken()

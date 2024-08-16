@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\BoxSize.cs" />
+    <Compile Include="Entities\Carrier.cs" />
     <Compile Include="Entities\Customer.cs" />
     <Compile Include="Entities\Freezer.cs" />
     <Compile Include="Entities\Login.cs" />

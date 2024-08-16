@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Types;
 
@@ -156,6 +157,21 @@ namespace Service
         public List<Supplier> GetAllSuppliers()
         {
             return repo.GetAllSuppliers();
+        }
+
+        public List<Carrier> GetAllCarriers()
+        {
+            return repo.GetAllCarriers();
+        }
+
+        public ReceivingScale GetReceivingScaleLotByLotNumber(string lotNumber)
+        {
+            return repo.GetReceivingScaleLotByLotNumber(lotNumber);
+        }
+
+        public bool EditLot(ReceivingScale info, int pSupplierID)
+        {
+            return repo.EditLot(info, pSupplierID);
         }
 
         public Supplier GetSupplierByID(int id)

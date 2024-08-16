@@ -98,7 +98,7 @@ namespace DAL
 
         private SqlCommand CreateCommandLocal(string cmdText, CommandType cmdType, List<ParmStruct> parms)
         {
-            SqlConnection conn = new SqlConnection(CM.ConnectionStrings["ConnStrLocal"].ConnectionString);
+            SqlConnection conn = new SqlConnection(CM.ConnectionStrings["ConnStr"].ConnectionString);
 
             SqlCommand cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = cmdType;

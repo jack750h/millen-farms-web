@@ -576,6 +576,52 @@ namespace Repository
             return suppliers;
         }
 
+        public List<Carrier> GetAllCarriers()
+        {
+            List<Carrier> carriers = new List<Carrier>();
+
+            DataTable dt = db.GetData("SELECT * FROM Carrier", null, CommandType.Text);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                carriers.Add(
+                        new Carrier
+                        {
+                            CarrierID = Convert.ToInt32(row["CarrierID"]),
+                            Name = row["Name"].ToString(),
+                            Address = row["Address"].ToString()
+                        }
+                    );
+            }
+
+            return carriers;
+        }
+
+        public ReceivingScale GetReceivingScaleLotByLotNumber(string lotNumber)
+        {
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 10, lotNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingScaleInfoByLotNumber", parms);
+
+
+            return PopulateReceivingScaleObj(dt.Rows[0]);
+        }
+
+        public bool EditLot(ReceivingScale info, int pSupplierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, info.LotNo, ParameterDirection.Input),
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, pSupplierID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditReceivingLot", parms) > 0;
+        }
+
         public Supplier GetSupplierByID(int id)
         {
             List<ParmStruct> parms = new List<ParmStruct>
